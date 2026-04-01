@@ -1,10 +1,10 @@
-﻿import React from "react";
+import React from "react";
 import { createRoot } from "react-dom/client";
-import FullstackApp from "./fullstack.jsx";
+import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <FullstackApp />
+    <App />
   </React.StrictMode>
 );
 

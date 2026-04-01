@@ -1,0 +1,469 @@
+/*=====Footer=====*/
+import React from "react";
+
+function Footer() {
+  return (
+    <div style={{background:"green", color:"white", padding:"10px", textAlign:"center"}}>
+      <p>© 2026 AgriConnect</p>
+    </div>
+  );
+}
+
+export default Footer;
+/*=====Navbar=====*/
+import React from "react";
+import { Link } from "react-router-dom";
+
+function Navbar() {
+  return (
+    <nav style={styles.nav}>
+      <h2 style={{color:"white"}}>🌾 AgriConnect</h2>
+      <div>
+        <Link to="/" style={styles.link}>Home</Link>
+        <Link to="/login" style={styles.link}>Login</Link>
+        <Link to="/farmer" style={styles.link}>Farmer</Link>
+        <Link to="/expert" style={styles.link}>Expert</Link>
+        <Link to="/public" style={styles.link}>Public</Link>
+        <Link to="/admin" style={styles.link}>Admin</Link>
+        <Link to="/contact" style={styles.link}>Contact</Link>
+      </div>
+    </nav>
+  );
+}
+
+const styles = {
+  nav: {
+    background: "linear-gradient(to right, #2e7d32, #66bb6a)",
+    padding: "15px",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center"
+  },
+  link: {
+    color: "white",
+    marginRight: "15px",
+    textDecoration: "none",
+    fontWeight: "bold"
+  }
+};
+
+export default Navbar;
+/*=====Admin=====*/
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+
+function Admin() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const role = localStorage.getItem("userRole");
+    if (role !== "admin") {
+      navigate("/login");
+    }
+  }, [navigate]);
+
+  const adminFeatures = [
+    {
+      id: 1,
+      title: "Manage Users",
+      description: "Add, remove and monitor farmers, experts and public users.",
+      image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
+    },
+    {
+      id: 2,
+      title: "Approve Content",
+      description: "Verify and approve educational content posted by experts.",
+      image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b"
+    },
+    {
+      id: 3,
+      title: "Monitor Discussions",
+      description: "Ensure healthy discussions and remove inappropriate content.",
+      image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+    },
+    {
+      id: 4,
+      title: "Data & Reports",
+      description: "View analytics and generate reports about platform usage.",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71"
+    }
+  ];
+
+  return (
+    <div style={styles.container}>
+      <h2>🛠 Admin Dashboard</h2>
+
+      <div style={styles.cardContainer}>
+        {adminFeatures.map((feature) => (
+          <div key={feature.id} style={styles.card}>
+            <img
+              src={feature.image}
+              alt={feature.title}
+              style={styles.image}
+            />
+            <h3>{feature.title}</h3>
+            <p>{feature.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const styles = {
+  container: {
+    padding: "40px",
+    textAlign: "center"
+  },
+  cardContainer: {
+    display: "flex",
+    justifyContent: "center",
+    gap: "20px",
+    flexWrap: "wrap",
+    marginTop: "30px"
+  },
+  card: {
+    width: "280px",
+    background: "#fdf4ff",
+    padding: "15px",
+    borderRadius: "10px",
+    boxShadow: "0 4px 8px rgba(0,0,0,0.1)"
+  },
+  image: {
+    width: "100%",
+    height: "150px",
+    objectFit: "cover",
+    borderRadius: "8px"
+  }
+};
+
+export default Admin;
+/*====expert====*/
+import React from "react";
+
+function Expert() {
+
+  const services = [
+    {
+      id: 1,
+      title: "Crop Advisory",
+      description: "Provide guidance on crop selection and seasonal planning.",
+      image: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3"
+    },
+    {
+      id: 2,
+      title: "Soil Testing Support",
+      description: "Help farmers analyze soil and improve productivity.",
+      image: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6"
+    },
+    {
+      id: 3,
+      title: "Organic Farming Training",
+      description: "Educate farmers about sustainable farming methods.",
+      image: "https://images.unsplash.com/photo-1471193945509-9ad0617afabf"
+    }
+  ];
+
+  return (
+    <div style={styles.container}>
+      <h2>👨‍🏫 Expert Dashboard - Services</h2>
+
+      <div style={styles.cardContainer}>
+        {services.map((service) => (
+          <div key={service.id} style={styles.card}>
+            <img 
+              src={service.image} 
+              alt={service.title} 
+              style={styles.image}
+            />
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const styles = {
+  container: {
+    padding: "40px",
+    textAlign: "center"
+  },
+  cardContainer: {
+    display: "flex",
+    justifyContent: "center",
+    gap: "20px",
+    flexWrap: "wrap",
+    marginTop: "30px"
+  },
+  card: {
+    width: "280px",
+    background: "#f0f8ff",
+    padding: "15px",
+    borderRadius: "10px",
+    boxShadow: "0 4px 8px rgba(0,0,0,0.1)"
+  },
+  image: {
+    width: "100%",
+    height: "150px",
+    objectFit: "cover",
+    borderRadius: "8px"
+  }
+};
+
+export default Expert;
+/*====Farmer====*/
+import React from "react";
+
+function Farmer() {
+
+  const schemes = [
+    {
+      id: 1,
+      title: "PM-KISAN Scheme",
+      description: "Provides ₹6000 per year income support to farmers.",
+      image: "https://upload.wikimedia.org/wikipedia/commons/3/3b/PM-Kisan_Samman_Nidhi_Logo.png"
+    },
+    {
+      id: 2,
+      title: "Pradhan Mantri Fasal Bima Yojana",
+      description: "Crop insurance scheme to protect farmers from losses.",
+      image: "https://upload.wikimedia.org/wikipedia/commons/2/25/PMFBY_Logo.png"
+    },
+    {
+      id: 3,
+      title: "Soil Health Card Scheme",
+      description: "Provides soil testing reports to improve productivity.",
+      image: "https://upload.wikimedia.org/wikipedia/commons/0/09/Soil_Health_Card_Scheme.png"
+    }
+  ];
+
+  return (
+    <div style={styles.container}>
+      <h2>🌾 Farmer Dashboard - Government Schemes</h2>
+
+      <div style={styles.cardContainer}>
+        {schemes.map((scheme) => (
+          <div key={scheme.id} style={styles.card}>
+            <img 
+              src={scheme.image} 
+              alt={scheme.title} 
+              style={styles.image}
+            />
+            <h3>{scheme.title}</h3>
+            <p>{scheme.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const styles = {
+  container: {
+    padding: "40px",
+    textAlign: "center"
+  },
+  cardContainer: {
+    display: "flex",
+    justifyContent: "center",
+    gap: "20px",
+    flexWrap: "wrap",
+    marginTop: "30px"
+  },
+  card: {
+    width: "280px",
+    background: "#f4fff4",
+    padding: "15px",
+    borderRadius: "10px",
+    boxShadow: "0 4px 8px rgba(0,0,0,0.1)"
+  },
+  image: {
+    width: "100%",
+    height: "150px",
+    objectFit: "contain"
+  }
+};
+
+export default Farmer;
+/*====Home====*/
+import React from "react";
+
+function Home() {
+  return (
+    <div style={styles.container}>
+      <h1 style={styles.title}>🌾 Welcome to AgriConnect</h1>
+      <p style={styles.subtitle}>
+        Empowering Farmers. Connecting Experts. Inspiring Society.
+      </p>
+
+      <div style={styles.cardContainer}>
+        <div style={styles.card}>
+          <h3>👨‍🌾 Farmers</h3>
+          <p>Access schemes, market prices and expert guidance.</p>
+        </div>
+
+        <div style={styles.card}>
+          <h3>👨‍🏫 Experts</h3>
+          <p>Provide knowledge and support to farmers.</p>
+        </div>
+
+        <div style={styles.card}>
+          <h3>🌍 Public</h3>
+          <p>Learn about farming and support agriculture.</p>
+        </div>
+
+        <div style={styles.card}>
+          <h3>🛠 Admin</h3>
+          <p>Manage content and monitor platform activities.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const styles = {
+  container: {
+    padding: "40px",
+    textAlign: "center"
+  },
+  title: {
+    fontSize: "36px",
+    color: "green"
+  },
+  subtitle: {
+    fontSize: "18px",
+    marginBottom: "40px"
+  },
+  cardContainer: {
+    display: "flex",
+    justifyContent: "center",
+    gap: "20px",
+    flexWrap: "wrap"
+  },
+  card: {
+    background: "#f0f8f0",
+    padding: "20px",
+    width: "220px",
+    borderRadius: "10px",
+    boxShadow: "0 4px 10px rgba(0,0,0,0.1)"
+  }
+};
+
+export default Home;
+/*====Footer====*/
+import React from "react";
+
+function Home() {
+  return (
+    <div style={styles.container}>
+      <h1 style={styles.title}>🌾 Welcome to AgriConnect</h1>
+      <p style={styles.subtitle}>
+        Empowering Farmers. Connecting Experts. Inspiring Society.
+      </p>
+
+      <div style={styles.cardContainer}>
+        <div style={styles.card}>
+          <h3>👨‍🌾 Farmers</h3>
+          <p>Access schemes, market prices and expert guidance.</p>
+        </div>
+
+        <div style={styles.card}>
+          <h3>👨‍🏫 Experts</h3>
+          <p>Provide knowledge and support to farmers.</p>
+        </div>
+
+        <div style={styles.card}>
+          <h3>🌍 Public</h3>
+          <p>Learn about farming and support agriculture.</p>
+        </div>
+
+        <div style={styles.card}>
+          <h3>🛠 Admin</h3>
+          <p>Manage content and monitor platform activities.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const styles = {
+  container: {
+    padding: "40px",
+    textAlign: "center"
+  },
+  title: {
+    fontSize: "36px",
+    color: "green"
+  },
+  subtitle: {
+    fontSize: "18px",
+    marginBottom: "40px"
+  },
+  cardContainer: {
+    display: "flex",
+    justifyContent: "center",
+    gap: "20px",
+    flexWrap: "wrap"
+  },
+  card: {
+    background: "#f0f8f0",
+    padding: "20px",
+    width: "220px",
+    borderRadius: "10px",
+    boxShadow: "0 4px 10px rgba(0,0,0,0.1)"
+  }
+};
+
+export default Home;
+/*====Footer====*/
+import React from "react";
+
+function Footer() {
+  return (
+    <div style={{background:"green", color:"white", padding:"10px", textAlign:"center"}}>
+      <p>© 2026 AgriConnect</p>
+    </div>
+  );
+}
+
+export default Footer;
+/*====login====*/
+import React, { useState } from "react";
+
+function Login() {
+  const [role, setRole] = useState("");
+
+  const handleLogin = () => {
+    if(role === "farmer") {
+      window.location.href = "/farmer";
+    }
+    if(role === "expert") {
+      window.location.href = "/expert";
+    }
+    if(role === "public") {
+      window.location.href = "/public";
+    }
+    if(role === "admin") {
+      window.location.href = "/admin";
+    }
+  };
+
+  return (
+    <div style={{padding:"40px", textAlign:"center"}}>
+      <h2>Login</h2>
+
+      <select onChange={(e) => setRole(e.target.value)}>
+        <option value="">Select Role</option>
+        <option value="farmer">Farmer</option>
+        <option value="expert">Expert</option>
+        <option value="public">Public</option>
+        <option value="admin">Admin</option>
+      </select>
+
+      <br/><br/>
+      <button onClick={handleLogin}>Login</button>
+    </div>
+  );
+}

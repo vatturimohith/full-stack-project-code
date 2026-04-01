@@ -1,0 +1,188 @@
+{
+  "users": [
+    {
+      "id": "u-03353b10-534c-40c9-83d8-24e7faa4eacd",
+      "name": "Platform Admin",
+      "username": "admin",
+      "passwordHash": "7570bc0705add54a20023bdc14be89be:90a6b00409f6320d9bc4c1bc7a36aacb6f73e58615713d0c7571a6dfd1b9fa0b202d889d017609be1403f03b20fa91cb4cf46d45f9f359b5ae234807b2c21c82",
+      "role": "admin",
+      "createdAt": "2026-03-31T15:30:27.498Z"
+    },
+    {
+      "id": "u-e56b24c4-1d5f-4ff0-8c49-c316e40a8165",
+      "name": "Farmer Demo",
+      "username": "farmer",
+      "passwordHash": "513cf33adf1dd2b68d2bc9906c0af41b:f740b10c7f086cbbc864a49c6c904148235df4ddfe5b3232890ad4151c39235e76b7b79843999d3b1ffeda5b9a3a82a43ce065d0598f83c9c54b11ae9cc16572",
+      "role": "farmer",
+      "createdAt": "2026-03-31T15:30:27.498Z"
+    },
+    {
+      "id": "u-4e609380-46a5-427a-a1e2-df9064345881",
+      "name": "Expert Demo",
+      "username": "expert",
+      "passwordHash": "ec1a6aedd381adb57d6e8e8ce14528d8:47c37d9dc7739c2508d2cab7b2e1c5c8a3f53a3240862cbaf5f2714d807e5811161faac712fb3860e224554ae39b413d303658c733546b4093841c8903e611a5",
+      "role": "expert",
+      "createdAt": "2026-03-31T15:30:27.498Z"
+    },
+    {
+      "id": "u-19b3aa6c-967e-46db-8753-7948f5d4755e",
+      "name": "Public Demo",
+      "username": "public",
+      "passwordHash": "ac7c51c1fe9f858c2060acf35b305690:e193ff3ef6f09d0d41fdc7e8004cdbac25e86107b4026f114448fbf1c1ef64f01958fd6dcf81fab640c9469e6a99334233a6d0cb26489f3b754fec69bc2e18e4",
+      "role": "public",
+      "createdAt": "2026-03-31T15:30:27.498Z"
+    }
+  ],
+  "sessions": [],
+  "resources": [
+    {
+      "id": "res-c0e50c46-db6f-4d37-8657-ffde9dcee1b6",
+      "title": "Soil Health and Fertility Basics",
+      "type": "Guide",
+      "audience": [
+        "farmer",
+        "expert"
+      ],
+      "provider": "Agri University Cell",
+      "content": "Step-by-step practices for maintaining soil health and improving yields.",
+      "createdByUserId": null,
+      "createdByRole": "system",
+      "createdAt": "2026-03-31T15:30:27.498Z",
+      "updatedAt": "2026-03-31T15:30:27.498Z"
+    },
+    {
+      "id": "res-889fbbed-5bda-4658-9205-68b7968c05da",
+      "title": "PM-KISAN and Subsidy Checklist",
+      "type": "Scheme",
+      "audience": [
+        "farmer",
+        "admin"
+      ],
+      "provider": "Government Support Desk",
+      "content": "Eligibility criteria and application checklist for major farmer schemes.",
+      "createdByUserId": null,
+      "createdByRole": "system",
+      "createdAt": "2026-03-31T15:30:27.498Z",
+      "updatedAt": "2026-03-31T15:30:27.498Z"
+    },
+    {
+      "id": "res-bd2a4f2e-a6f2-4225-947c-f33990b9714a",
+      "title": "Community Awareness Toolkit",
+      "type": "Campaign",
+      "audience": [
+        "public",
+        "admin"
+      ],
+      "provider": "Rural Outreach Team",
+      "content": "Material to conduct social campaigns around farming awareness.",
+      "createdByUserId": null,
+      "createdByRole": "system",
+      "createdAt": "2026-03-31T15:30:27.498Z",
+      "updatedAt": "2026-03-31T15:30:27.498Z"
+    },
+    {
+      "id": "res-ed071b21-6499-4647-b03f-7d43a350a947",
+      "title": "Pest Outbreak Rapid Response Note",
+      "type": "Advisory",
+      "audience": [
+        "expert",
+        "farmer"
+      ],
+      "provider": "Plant Protection Unit",
+      "content": "Quick decision tree to assess pest outbreaks and immediate control actions.",
+      "createdByUserId": null,
+      "createdByRole": "system",
+      "createdAt": "2026-03-31T15:30:27.498Z",
+      "updatedAt": "2026-03-31T15:30:27.498Z"
+    }
+  ],
+  "sectors": [
+    {
+      "id": "sec-4bd6dd4a-e501-48cb-8362-561cc72c841a",
+      "sector": "Agri-Finance",
+      "opportunity": "Low-interest crop loan clinic",
+      "impact": "Improves seasonal working capital for small farmers.",
+      "createdAt": "2026-03-31T15:30:27.498Z"
+    },
+    {
+      "id": "sec-13bce40e-d781-4c3f-982f-453de805e804",
+      "sector": "Food Processing",
+      "opportunity": "Contract supply for tomato and millet clusters",
+      "impact": "Reduces post-harvest losses and improves price stability.",
+      "createdAt": "2026-03-31T15:30:27.498Z"
+    },
+    {
+      "id": "sec-327a3994-cbbd-434f-9a4d-7b8293d8f4ce",
+      "sector": "Retail & E-commerce",
+      "opportunity": "Direct farm-to-home produce partnerships",
+      "impact": "Boosts farmer income and consumer traceability.",
+      "createdAt": "2026-03-31T15:30:27.498Z"
+    },
+    {
+      "id": "sec-792b6427-d599-4481-a8dd-504479469cea",
+      "sector": "Technology",
+      "opportunity": "IoT irrigation and weather-alert pilot",
+      "impact": "Supports better water use and crop planning.",
+      "createdAt": "2026-03-31T15:30:27.498Z"
+    }
+  ],
+  "initiatives": [
+    {
+      "id": "init-d4742fcc-04e8-4dcb-8fc9-78f4dd5d955c",
+      "title": "Village Soil Health Week",
+      "owner": "Agricultural Expert Network",
+      "status": "Open",
+      "goal": "Screen 2,000 farms and issue corrective plans.",
+      "participantUserIds": [],
+      "createdAt": "2026-03-31T15:30:27.498Z",
+      "updatedAt": "2026-03-31T15:30:27.498Z"
+    },
+    {
+      "id": "init-53cff89c-59d6-48a3-90c6-656b3eb6ce35",
+      "title": "Farm-to-School Nutrition Drive",
+      "owner": "Public + Local NGOs",
+      "status": "Open",
+      "goal": "Connect local produce to school meal programs.",
+      "participantUserIds": [],
+      "createdAt": "2026-03-31T15:30:27.498Z",
+      "updatedAt": "2026-03-31T15:30:27.498Z"
+    },
+    {
+      "id": "init-ab4419e2-db5a-4283-ac29-b0de0f933502",
+      "title": "Market Linkage Sprint",
+      "owner": "Admin + Sector Partners",
+      "status": "Planning",
+      "goal": "Create direct buyer channels before harvest season.",
+      "participantUserIds": [],
+      "createdAt": "2026-03-31T15:30:27.498Z",
+      "updatedAt": "2026-03-31T15:30:27.498Z"
+    }
+  ],
+  "discussions": [
+    {
+      "id": "disc-74a815e3-0c92-46ee-a95c-54189f5d124e",
+      "authorId": null,
+      "authorName": "Farmer Group - Kurnool",
+      "role": "farmer",
+      "text": "Looking for low-cost drip irrigation options for groundnut fields.",
+      "createdAt": "2026-03-31T15:30:27.498Z"
+    },
+    {
+      "id": "disc-28fbb890-8a83-4adf-8829-a67aff158549",
+      "authorId": null,
+      "authorName": "Dr. Meera (Agri Expert)",
+      "role": "expert",
+      "text": "I can host a short session this Friday on pest management for pulses.",
+      "createdAt": "2026-03-31T15:30:27.498Z"
+    },
+    {
+      "id": "disc-e641605a-4507-4fae-b7ce-3bcdb689b0dd",
+      "authorId": null,
+      "authorName": "Community Volunteer Team",
+      "role": "public",
+      "text": "We can support weekend awareness stalls in urban markets.",
+      "createdAt": "2026-03-31T15:30:27.498Z"
+    }
+  ],
+  "reports": []
+}
